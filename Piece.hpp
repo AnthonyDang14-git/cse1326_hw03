@@ -3,12 +3,9 @@
 class Piece
 {
 	public:
-		int x, y;
+		enum Type { Empty, RedPawn, BlackPawn, RedKing, BlackKing } type;
 		char square;
 
-		Piece(int newX, int newY, char color);
-
-		void promote(Piece& p);
-
+		Piece(Type t);
 		~Piece() = default;
 };

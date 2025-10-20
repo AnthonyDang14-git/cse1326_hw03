@@ -25,9 +25,53 @@ bool Move::isValidMove(std::array<std::array<Piece, 8>, 8>& board, int& currentX
 					to = {r+1, r-1};
 					row = {from, to};
 					validBlackMoves.push_back(row);
+				} else if(board[r+1][c+1].square == ' '){
+					from = {r, c};
+					to = {r+1, r+1};
+					row = {from, to};
+					validBlackMoves.push_back(row);
+				} else if(board[r+1][c-1].square == 'x' && board[r+2][c-2].square == ' '){
+					from = {r, c};
+					to = {r+2, r-2};
+					row = {from, to};
+					validBlackMoves.push_back(row);
+				} else if(board[r+1][c+1].square == 'x' && board[r+2][c+2].square == ' '){
+					from = {r, c};
+					to = {r+2, r+2};
+					row = {from, to};
+					validBlackMoves.push_back(row);
+				}
+			} else if(board[r][c].square == 'x'){
+				if(board[r-1][c-1].square == ' '){
+					from = {r, c};
+					to = {r-1, r-1};
+					row = {from, to};
+					validRedMoves.push_back(row);
+				} else if(board[r-1][c+1].square == ' '){
+					from = {r, c};
+					to = {r-1, r+1};
+					row = {from, to};
+					validRedMoves.push_back(row);
+				} else if(board[r-1][c-1].square == 'o' && board[r-2][c-2].square == ' '){
+					from = {r, c};
+					to = {r-2, r-2};
+					row = {from, to};
+					validRedMoves.push_back(row);
+				} else if(board[r-1][c+1].square == 'o' && board[r-2][c+2].square == ' '){
+					from = {r, c};
+					to = {r-2, r+2};
+					row = {from, to};
+					validRedMoves.push_back(row);
 				}
 			}
 		}
 	}
-		return 0;
+
+	for(auto move : validBlackMoves){
+		printf("Black move from (%d, %d) to (%d, %d)\n", move[0].first, move[0].second, move[1].first, move[1].second);
+		if(move[0].first == currentY && move[0].second == currentX && move[1].first == newY && move[1].second == newX){
+			return 1;
+		}
+	}
+	return 0;
 }

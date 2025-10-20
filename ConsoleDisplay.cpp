@@ -28,5 +28,30 @@ void ConsoleDisplay::printBoard(std::array<std::array<Piece, 8>, 8>& board, int 
 
 bool ConsoleDisplay::gameWon(std::array<std::array<Piece, 8>, 8>& board, int row, int col)
 {
-	return 0;
+    // Check if one player has won the game
+	int redCount = 0;
+	int blackCount = 0;
+
+    for(int i = 0; i < row; i++)
+    {
+        for(int j = 0; j < col; j++)
+        {
+            if(board[i][j].type == Piece::RedPawn || board[i][j].type == Piece::RedKing)
+                redCount++;
+            if(board[i][j].type == Piece::BlackPawn || board[i][j].type == Piece::BlackKing)
+                blackCount++;
+        }
+    }
+
+	if(!redCount){
+		printf("Black player wins!\n");
+		return 1;
+	}
+
+	if(!blackCount){
+		printf("Red player wins!\n");
+		return 1;	
+	}
+
+    return 0;
 }

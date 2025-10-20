@@ -1,18 +1,18 @@
 #include "Piece.hpp"
 
-Piece::Piece(int newX, int newY, char color)
+Piece::Piece(Type t)
 {
-	x = newX;
-	y = newY;
-	square = color;
-}
-
-void Piece::promote(Piece& p)
-{
-	if(p.square == 'x'){
-		p.square = 'X';
-	} else if(p.square == 'o'){
-		p.square = 'O';
-	}	
+	type = t;
+	if(t == Empty){
+		square = ' ';
+	} else if(t == RedPawn){
+		square = 'x';
+	} else if(t == BlackPawn){
+		square = 'o';
+	} else if(t == RedKing){
+		square = 'X';
+	} else if(t == BlackKing){
+		square = 'O';
+	}
 }
 
