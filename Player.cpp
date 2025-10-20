@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 #include <vector>
-#include <string>
+#include <utility>
 #include <cstdlib>
 
 void Player::move(std::array<std::array<Piece, 8>, 8>& board, int row, int col)

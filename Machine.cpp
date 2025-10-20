@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <vector>
+#include <utility>
 #include <array>
 
 void Machine::move(std::array<std::array<Piece, 8>, 8>& board, int row, int col)

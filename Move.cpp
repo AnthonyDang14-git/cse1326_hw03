@@ -10,6 +10,7 @@ void Move::move(std::array<std::array<Piece, 8>, 8>& board, int row, int col)
 
 bool Move::isValidMove(std::array<std::array<Piece, 8>, 8>& board, int& currentX, int& currentY, int& newX, int& newY)
 {
+	/*
 	std::vector<std::vector<std::pair<int, int>>> validBlackMoves;
 	std::vector<std::vector<std::pair<int, int>>> validRedMoves;
 
@@ -73,5 +74,6 @@ bool Move::isValidMove(std::array<std::array<Piece, 8>, 8>& board, int& currentX
 			return 1;
 		}
 	}
+	*/
 	return 0;
 }
