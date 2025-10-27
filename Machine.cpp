@@ -6,7 +6,7 @@
 #include <utility>
 #include <array>
 
-void Machine::move(std::array<std::array<Piece, 8>, 8>& board, int row, int col)
+void Machine::move(std::array<std::array<Piece, 8>, 8>& board, std::vector<std::vector<std::pair<int, int>>>& movesTaken)
 {
 	srand(time(0));
 	int currentX, currentY, newX, newY;
@@ -47,6 +47,17 @@ void Machine::move(std::array<std::array<Piece, 8>, 8>& board, int row, int col)
 
 			board[newY][newX].square = board[currentY][currentX].square;
 			board[currentY][currentX].square = ' ';
+			
+			std::pair<int, int> fromCoord;
+			std::pair<int, int> toCoord;
+			std::vector<std::pair<int, int>> row;
+
+			fromCoord = {currentY, currentX};
+			toCoord = {newY, newX};
+			row = {fromCoord, toCoord};
+
+			movesTaken.push_back(row);
+
 			break;
 		}
 		currentX = rand() % 8;
@@ -58,6 +69,7 @@ void Machine::move(std::array<std::array<Piece, 8>, 8>& board, int row, int col)
 
 bool Machine::isValidMove(std::array<std::array<Piece, 8>, 8>& board, int& currentX, int& currentY, int& newX, int& newY)
 {
+	int left, right, up, down, left2, right2, up2, down2;
 	std::vector<std::vector<std::pair<int, int>>> validRedMoves;
 
 	std::pair<int, int> from;
@@ -66,114 +78,125 @@ bool Machine::isValidMove(std::array<std::array<Piece, 8>, 8>& board, int& curre
 	
 	for(int r = 0; r < 8; r++){
 		for(int c = 0; c < 8; c++){
+			left = c-1;
+			right = c+1;
+			up = r+1;
+			down = r-1;
+
+			left2 = c-2;
+			right2 = c+2;
+			up2 = r+2;
+			down2 = r-2;
 			if(board[r][c].type == Piece::RedPawn){
-				if(board[r-1][c-1].type == Piece::Empty && r-1 >= 0 && c-1 >= 0){
+				if(down >= 0 && left >= 0 && board[down][left].type == Piece::Empty){
 					from = {r, c};
-					to = {r-1, c-1};
+					to = {down, left};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c+1].type == Piece::Empty && r-1 >= 0 && c+1 < 8){
+				if(down >= 0 && right < 8 && board[down][right].type == Piece::Empty){
 					from = {r, c};
-					to = {r-1, c+1};
+					to = {down, right};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c-1].type == Piece::BlackPawn && board[r-2][c-2].type == Piece::Empty && r-2 >= 0 && c-2 >= 0){
+				if(down2 >= 0 && left2 >= 0 && board[down][left].type == Piece::BlackPawn && board[down2][left2].type == Piece::Empty){
 					from = {r, c};
-					to = {r-2, c-2};
+					to = {down2, left2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c+1].type == Piece::BlackPawn && board[r-2][c+2].type == Piece::Empty && r-2 >= 0 && c+2 < 8){
+				if(down2 >= 0 && right2 < 8 && board[down][right].type == Piece::BlackPawn && board[down2][right2].type == Piece::Empty){
 					from = {r, c};
-					to = {r-2, c+2};
+					to = {down2, right2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c-1].type == Piece::BlackKing && board[r-2][c-2].type == Piece::Empty && r-2 >= 0 && c-2 >= 0){
+				if(down2 >= 0 && left2 >= 0 && board[down][left].type == Piece::BlackKing && board[down2][left2].type == Piece::Empty){
 					from = {r, c};
-					to = {r-2, c-2};
+					to = {down2, left2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c+1].type == Piece::BlackKing && board[r-2][c+2].type == Piece::Empty && r-2 >= 0 && c+2 < 8){
+				if(down2 >= 0 && right2 < 8 && board[down][right].type == Piece::BlackKing && board[down2][right2].type == Piece::Empty){
 					from = {r, c};
-					to = {r-2, c+2};
+					to = {down2, right2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
 			}
+
+			// Move set for king piece
 			if(board[r][c].type == Piece::RedKing){
-				if(board[r+1][c-1].type == Piece::Empty && r+1 < 8 && c-1 >= 0){
+				if(up < 8 && left >= 0 && board[up][left].type == Piece::Empty){
 					from = {r, c};
-					to = {r+1, c-1};
+					to = {up, left};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r+1][c+1].type == Piece::Empty && r+1 < 8 && c+1 < 8){
+				if(up < 8 && right < 8 && board[up][right].type == Piece::Empty){
 					from = {r, c};
-					to = {r+1, c+1};
+					to = {up, right};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c-1].type == Piece::Empty && r-1 >= 0 && c-1 >= 0){
+				if(down >= 0 && left >= 0 && board[down][left].type == Piece::Empty){
 					from = {r, c};
-					to = {r-1, c-1};
+					to = {down, left};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c+1].type == Piece::Empty && r-1 >= 0 && c+1 < 8){
+				if(down >= 0 && right < 8 && board[down][right].type == Piece::Empty){
 					from = {r, c};
-					to = {r-1, c+1};
+					to = {down, right};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r+1][c-1].type == Piece::BlackPawn && board[r+2][c-2].type == Piece::Empty && r+2 < 8 && c-2 >= 0){
+				if(up2 < 8 && left2 >= 0 && board[up][left].type == Piece::BlackPawn && board[up2][left2].type == Piece::Empty){
 					from = {r, c};
-					to = {r+2, c-2};
+					to = {up2, left2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r+1][c+1].type == Piece::BlackPawn && board[r+2][c+2].type == Piece::Empty && r+2 < 8 && c+2 < 8){
+				if(up2 < 8 && right2 < 8 && board[up][right].type == Piece::BlackPawn && board[up2][right2].type == Piece::Empty){
 					from = {r, c};
-					to = {r+2, c+2};
+					to = {up2, right2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c-1].type == Piece::BlackPawn && board[r-2][c-2].type == Piece::Empty && r-2 >= 0 && c-2 >= 0){
+				if(down2 >= 0 && left2 >= 0 && board[down][left].type == Piece::BlackPawn && board[down2][left2].type == Piece::Empty){
 					from = {r, c};
-					to = {r-2, c-2};
+					to = {down2, left2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c+1].type == Piece::BlackPawn && board[r-2][c+2].type == Piece::Empty && r-2 >= 0 && c+2 < 8){
+				if(down2 >= 0 && right2 < 8 && board[down][right].type == Piece::BlackPawn && board[down2][right2].type == Piece::Empty){
 					from = {r, c};
-					to = {r-2, c+2};
+					to = {down2, right2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r+1][c-1].type == Piece::BlackKing && board[r+2][c-2].type == Piece::Empty && r+2 < 8 && c-2 >= 0){
+				if(up2 < 8 && left2 >= 0 && board[up][left].type == Piece::BlackKing && board[up2][left2].type == Piece::Empty){
 					from = {r, c};
-					to = {r+2, c-2};
+					to = {up2, left2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r+1][c+1].type == Piece::BlackKing && board[r+2][c+2].type == Piece::Empty && r+2 < 8 && c+2 < 8){
+				if(up2 < 8 && right2 < 8 && board[up][right].type == Piece::BlackKing && board[up2][right2].type == Piece::Empty){
 					from = {r, c};
-					to = {r+2, c+2};
+					to = {up2, right2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c-1].type == Piece::BlackKing && board[r-2][c-2].type == Piece::Empty && r-2 >= 0 && c-2 >= 0){
+				if(down2 >= 0 && left2 >= 0 && board[down][left].type == Piece::BlackKing && board[down2][left2].type == Piece::Empty){
 					from = {r, c};
-					to = {r-2, c-2};
+					to = {down2, left2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}
-				if(board[r-1][c+1].type == Piece::BlackKing && board[r-2][c+2].type == Piece::Empty && r-2 >= 0 && c+2 < 8){
+				if(down2 >= 0 && right2 < 8 && board[down][right].type == Piece::BlackKing && board[down2][right2].type == Piece::Empty){
 					from = {r, c};
-					to = {r-2, c+2};
+					to = {down2, right2};
 					row = {from, to};
 					validRedMoves.push_back(row);
 				}

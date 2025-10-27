@@ -8,7 +8,7 @@ void Board::printBoard(std::array<std::array<Piece, 8>, 8>& board, int row, int 
 	printf("printBoard in Board was called\n");
 }
 
-bool Board::gameWon(std::array<std::array<Piece, 8>, 8>& board, int row, int col)
+bool Board::gameWon(std::array<std::array<Piece, 8>, 8>& board, std::vector<std::vector<std::pair<int, int>>>& movesTaken)
 {
 	return 0;
 }

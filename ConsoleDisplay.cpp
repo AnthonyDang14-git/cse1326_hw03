@@ -26,15 +26,15 @@ void ConsoleDisplay::printBoard(std::array<std::array<Piece, 8>, 8>& board, int 
 	printf("    A   B   C   D   E   F   G   H  \n");
 }
 
-bool ConsoleDisplay::gameWon(std::array<std::array<Piece, 8>, 8>& board, int row, int col)
+bool ConsoleDisplay::gameWon(std::array<std::array<Piece, 8>, 8>& board, std::vector<std::vector<std::pair<int, int>>>& movesTaken)
 {
     // Check if one player has won the game
 	int redCount = 0;
 	int blackCount = 0;
 
-    for(int i = 0; i < row; i++)
+    for(int i = 0; i < 8; i++)
     {
-        for(int j = 0; j < col; j++)
+        for(int j = 0; j < 8; j++)
         {
             if(board[i][j].type == Piece::RedPawn || board[i][j].type == Piece::RedKing)
                 redCount++;
@@ -45,11 +45,19 @@ bool ConsoleDisplay::gameWon(std::array<std::array<Piece, 8>, 8>& board, int row
 
 	if(!redCount){
 		printf("Black player wins!\n");
+
+		for(auto move : movesTaken){
+			printf("From: (%c, %d) To: (%c, %d)\n", move[0].second + 'A', move[0].first + 1, move[1].second + 'A', move[1].first + 1);
+		}
 		return 1;
 	}
 
 	if(!blackCount){
 		printf("Red player wins!\n");
+
+		for(auto move : movesTaken){
+			printf("From: (%c, %d) To: (%c, %d)\n", move[0].second + 'A', move[0].first + 1, move[1].second + 'A', move[1].first + 1);
+		}
 		return 1;	
 	}
 

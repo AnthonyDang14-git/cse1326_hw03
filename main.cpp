@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <array>
+#include <utility>
 
 
 #include "Board.hpp"
@@ -16,6 +17,8 @@ int main(int argc, char *argv[])
 	ConsoleDisplay gameBoard;
 	Player player;
 	Machine bot;
+
+	std::vector<std::vector<std::pair<int, int>>> movesTaken;
 
 	std::array<std::array<Piece, COL>, ROW> board = {
 		{
@@ -34,17 +37,19 @@ int main(int argc, char *argv[])
 
 	while(1)
 	{
-		if(!gameBoard.gameWon(board, ROW, COL))
+		if(!gameBoard.gameWon(board, movesTaken))
 		{
-			player.move(board, ROW, COL);
+			player.move(board, movesTaken);
 			gameBoard.printBoard(board, ROW, COL);
 		} else {
 			break;
 		}
 		
-		if(!gameBoard.gameWon(board, ROW, COL))
+		printf("\n");
+		
+		if(!gameBoard.gameWon(board, movesTaken))
 		{
-			bot.move(board, ROW, COL);
+			bot.move(board, movesTaken);
 			gameBoard.printBoard(board, ROW, COL);
 		} else {
 			break;
